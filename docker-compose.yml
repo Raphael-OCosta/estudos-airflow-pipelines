@@ -1,0 +1,120 @@
+# Ambiente do curso: Airflow 3.4 enxuto (LocalExecutor, sem Celery/Redis), Postgres e uma API de eventos simulada.
+# Subir:  docker compose up -d --build      Parar:  docker compose stop      Apagar tudo:  docker compose down -v
+# Interface: http://localhost:8080 (modo de estudo: sem login, todo mundo é admin; nunca use assim em produção)
+
+x-airflow: &airflow
+  build: ./docker/airflow
+  image: estudos-airflow:3.4.0
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    AIRFLOW__API_AUTH__JWT_SECRET: segredo-local-do-curso
+    AIRFLOW__API_AUTH__JWT_ISSUER: airflow
+    AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "15"
+    AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: "10"
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: America/Sao_Paulo
+    # Conexões e variáveis por variável de ambiente (capítulo 7): AIRFLOW_CONN_<ID> e AIRFLOW_VAR_<NOME>
+    AIRFLOW_CONN_DW: postgresql://airflow:airflow@postgres:5432/dw
+    AIRFLOW_CONN_API_AURORA: http://api-aurora:5000
+    AIRFLOW_CONN_FS_DEFAULT: '{"conn_type": "fs", "extra": {"path": "/"}}'
+    AIRFLOW_VAR_PASTA_DADOS: /opt/airflow/dados
+    # Dois "dag bundles": dags/ (o seu trabalho) e dags_gabarito/ (o que os cadernos de resolvidos/ escrevem)
+    AIRFLOW__DAG_PROCESSOR__DAG_BUNDLE_CONFIG_LIST: >-
+      [{"name": "dags-folder", "classpath": "airflow.dag_processing.bundles.local.LocalDagBundle", "kwargs": {"path": "/opt/airflow/dags"}},
+       {"name": "gabarito", "classpath": "airflow.dag_processing.bundles.local.LocalDagBundle", "kwargs": {"path": "/opt/airflow/dags_gabarito"}}]
+    PYTHONPATH: /opt/airflow/af_interno
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./dags_gabarito:/opt/airflow/dags_gabarito
+    - ./testes:/opt/airflow/testes
+    - ./testes_gabarito:/opt/airflow/testes_gabarito
+    - ./dados:/opt/airflow/dados
+    - ./comum/af_interno:/opt/airflow/af_interno
+    - logs:/opt/airflow/logs
+  user: "50000:0"
+  depends_on: &airflow-deps
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-dw.sql:ro
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 20
+
+  api-aurora:
+    <<: *airflow
+    entrypoint: ["python", "/opt/airflow/af_interno/api_aurora.py"]
+    command: []
+    ports:
+      - "5000:5000"
+    depends_on: {}
+
+  airflow-init:
+    <<: *airflow
+    entrypoint: /bin/bash
+    command: ["-c", "airflow db migrate && airflow version"]
+    restart: "no"
+
+  airflow-apiserver:
+    <<: *airflow
+    command: api-server
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      retries: 20
+      start_period: 20s
+    depends_on:
+      <<: *airflow-deps
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    restart: unless-stopped
+    depends_on:
+      <<: *airflow-deps
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: dag-processor
+    restart: unless-stopped
+    depends_on:
+      <<: *airflow-deps
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-triggerer:
+    <<: *airflow
+    command: triggerer
+    restart: unless-stopped
+    depends_on:
+      <<: *airflow-deps
+      airflow-init:
+        condition: service_completed_successfully
+
+volumes:
+  postgres:
+  logs:

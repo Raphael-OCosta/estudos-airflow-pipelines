@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+logs/
+dados/*
+!dados/.gitkeep
+dags/*
+!dags/.gitkeep
+testes/*
+!testes/.gitkeep
+dags_gabarito/**/__pycache__/
+.pytest_cache/
+.ruff_cache/

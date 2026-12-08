@@ -1,0 +1,1197 @@
+{
+ "1.2": {
+  "arquivo": "cap01_ola.py",
+  "hash": "f793d6b3e34a",
+  "resultado": {
+   "dags": {
+    "cap01_ola": {
+     "tarefas": [
+      "contar_letras",
+      "dizer_ola"
+     ],
+     "arestas": [
+      [
+       "dizer_ola",
+       "contar_letras"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "contar_letras": "success",
+      "dizer_ola": "success"
+     }
+    }
+   }
+  }
+ },
+ "1.3": {
+  "arquivo": "cap01_ola_taskflow.py",
+  "hash": "7da76adae57e",
+  "resultado": {
+   "dags": {
+    "cap01_ola_taskflow": {
+     "tarefas": [
+      "contar_letras",
+      "dizer_ola"
+     ],
+     "arestas": [
+      [
+       "dizer_ola",
+       "contar_letras"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "contar_letras": "success",
+      "dizer_ola": "success"
+     }
+    }
+   }
+  }
+ },
+ "2.2": {
+  "arquivo": "cap02_catalogo.py",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap02/categorias.csv\", encoding=\"utf-8\").read().splitlines()",
+  "hash": "13226fb536fa",
+  "resultado": {
+   "dags": {
+    "cap02_catalogo": {
+     "tarefas": [
+      "avisar",
+      "baixar",
+      "resumir"
+     ],
+     "arestas": [
+      [
+       "baixar",
+       "resumir"
+      ],
+      [
+       "resumir",
+       "avisar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "avisar": "success",
+      "baixar": "success",
+      "resumir": "success"
+     }
+    }
+   },
+   "checagem": [
+    "categoria,produtos,preco_medio",
+    "hortifruti,3,6.4",
+    "laticinios,3,12.17",
+    "limpeza,2,10.65",
+    "mercearia,3,24.77",
+    "padaria,1,8.7"
+   ]
+  }
+ },
+ "2.4": {
+  "arquivo": "cap02_catalogo_taskflow.py",
+  "checagem": "import json\nresultado = json.load(open(\"/opt/airflow/dados/cap02/contagem.json\"))",
+  "hash": "38a02551973b",
+  "resultado": {
+   "dags": {
+    "cap02_catalogo_taskflow": {
+     "tarefas": [
+      "buscar",
+      "por_categoria",
+      "salvar"
+     ],
+     "arestas": [
+      [
+       "buscar",
+       "por_categoria"
+      ],
+      [
+       "por_categoria",
+       "salvar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "buscar": "success",
+      "por_categoria": "success",
+      "salvar": "success"
+     }
+    }
+   },
+   "checagem": {
+    "hortifruti": 3,
+    "laticinios": 3,
+    "limpeza": 2,
+    "mercearia": 3,
+    "padaria": 1
+   }
+  }
+ },
+ "2.5": {
+  "arquivo": "cap02_instavel.py",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap02/tentativa.txt\").read()",
+  "hash": "3792e875c11d",
+  "resultado": {
+   "dags": {
+    "cap02_instavel": {
+     "tarefas": [
+      "chamar_api"
+     ],
+     "arestas": [],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "chamar_api": "success"
+     }
+    }
+   },
+   "checagem": "3"
+  }
+ },
+ "3.1": {
+  "arquivo": "cap03_agendas.py",
+  "rodar": false,
+  "hash": "6f9d265039d5",
+  "resultado": {
+   "dags": {
+    "cap03_a_cada_3h": {
+     "tarefas": [
+      "inicio"
+     ],
+     "arestas": [],
+     "agenda": "DeltaTriggerTimetable: 3:00:00"
+    },
+    "cap03_diario": {
+     "tarefas": [
+      "inicio"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 0 * * *"
+    },
+    "cap03_dias_uteis": {
+     "tarefas": [
+      "inicio"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 6 * * 1-5"
+    }
+   }
+  }
+ },
+ "3.2": {
+  "arquivo": "cap03_eventos.py",
+  "data": "2026-01-05",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap03/stats/2026-01-04.csv\", encoding=\"utf-8\").read().splitlines()",
+  "hash": "862fb08bfc36",
+  "resultado": {
+   "dags": {
+    "cap03_eventos": {
+     "tarefas": [
+      "buscar",
+      "estatisticas"
+     ],
+     "arestas": [
+      [
+       "buscar",
+       "estatisticas"
+      ]
+     ],
+     "agenda": "CronDataIntervalTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "buscar": "success",
+      "estatisticas": "success"
+     }
+    }
+   },
+   "checagem": [
+    "tipo,eventos,usuarios",
+    "carrinho,15,11",
+    "compra,9,7",
+    "visualizacao,20,14"
+   ]
+  }
+ },
+ "3.4": {
+  "arquivo": "cap03_compras.py",
+  "data": "2026-01-05",
+  "checagem": "import os\nlinhas = open(\"/opt/airflow/dados/cap03/compras/2026-01-04.csv\").read().splitlines()\nresultado = [len(linhas), linhas[:2], os.path.exists(\"/opt/airflow/dados/cap03/compras/2026-01-04.csv.tmp\")]",
+  "hash": "956781f70abd",
+  "resultado": {
+   "dags": {
+    "cap03_compras": {
+     "tarefas": [
+      "salvar_compras"
+     ],
+     "arestas": [],
+     "agenda": "CronDataIntervalTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "salvar_compras": "success"
+     }
+    }
+   },
+   "checagem": [
+    10,
+    [
+     "id,usuario,produto_id,quantidade",
+     "20260104-005,u04,2,2"
+    ],
+    false
+   ]
+  }
+ },
+ "4.1": {
+  "arquivo": "cap04_templates.py",
+  "data": "2026-01-05",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap04/mostrar_20260105.txt\").read().strip()",
+  "hash": "9f0bdd5a880d",
+  "resultado": {
+   "dags": {
+    "cap04_templates": {
+     "tarefas": [
+      "mostrar"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "mostrar": "success"
+     }
+    }
+   },
+   "checagem": "2026-01-05 20260105 2026-01-04 cap04_templates"
+  }
+ },
+ "4.3": {
+  "arquivo": "cap04_parametros.py",
+  "data": "2026-01-05",
+  "conf": {
+   "tipo": "carrinho"
+  },
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap04/carrinho_2026-01-05.txt\").read()",
+  "hash": "78e58a618395",
+  "resultado": {
+   "dags": {
+    "cap04_parametros": {
+     "tarefas": [
+      "contar",
+      "relatar"
+     ],
+     "arestas": [
+      [
+       "contar",
+       "relatar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "contar": "success",
+      "relatar": "success"
+     }
+    }
+   },
+   "checagem": "10"
+  }
+ },
+ "4.4": {
+  "arquivo": "cap04_macros.py",
+  "data": "2026-01-05",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap04/2026-01-05_macros.txt\").read().strip()",
+  "hash": "02ba5bb19079",
+  "resultado": {
+   "dags": {
+    "cap04_macros": {
+     "tarefas": [
+      "anotar"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "anotar": "success"
+     }
+    }
+   },
+   "checagem": "Mercado Aurora"
+  }
+ },
+ "5.1": {
+  "arquivo": "cap05_paralelo.py",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap05/faturamento.txt\").read()",
+  "hash": "d7b2b9ae614c",
+  "resultado": {
+   "dags": {
+    "cap05_paralelo": {
+     "tarefas": [
+      "buscar_eventos",
+      "buscar_produtos",
+      "faturamento",
+      "fim",
+      "inicio"
+     ],
+     "arestas": [
+      [
+       "buscar_eventos",
+       "faturamento"
+      ],
+      [
+       "buscar_produtos",
+       "faturamento"
+      ],
+      [
+       "faturamento",
+       "fim"
+      ],
+      [
+       "inicio",
+       "buscar_eventos"
+      ],
+      [
+       "inicio",
+       "buscar_produtos"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "buscar_eventos": "success",
+      "buscar_produtos": "success",
+      "faturamento": "success",
+      "fim": "success",
+      "inicio": "success"
+     }
+    }
+   },
+   "checagem": "341.90"
+  }
+ },
+ "5.2": {
+  "arquivo": "cap05_ramos.py",
+  "data": "2026-01-05",
+  "hash": "7cf2c5e5d1ea",
+  "resultado": {
+   "dags": {
+    "cap05_ramos": {
+     "tarefas": [
+      "escolher",
+      "publicar",
+      "relatorio_dia_util",
+      "relatorio_fim_de_semana"
+     ],
+     "arestas": [
+      [
+       "escolher",
+       "relatorio_dia_util"
+      ],
+      [
+       "escolher",
+       "relatorio_fim_de_semana"
+      ],
+      [
+       "relatorio_dia_util",
+       "publicar"
+      ],
+      [
+       "relatorio_fim_de_semana",
+       "publicar"
+      ]
+     ],
+     "agenda": "CronTriggerTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "escolher": "success",
+      "publicar": "success",
+      "relatorio_dia_util": "success",
+      "relatorio_fim_de_semana": "skipped"
+     }
+    }
+   }
+  }
+ },
+ "5.3": {
+  "arquivo": "cap05_condicional.py",
+  "hash": "1c2c1443d646",
+  "resultado": {
+   "dags": {
+    "cap05_condicional": {
+     "tarefas": [
+      "limpar",
+      "notificar",
+      "processar",
+      "tem_novidade"
+     ],
+     "arestas": [
+      [
+       "notificar",
+       "limpar"
+      ],
+      [
+       "processar",
+       "notificar"
+      ],
+      [
+       "tem_novidade",
+       "processar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "limpar": "success",
+      "notificar": "skipped",
+      "processar": "skipped",
+      "tem_novidade": "success"
+     }
+    }
+   }
+  }
+ },
+ "5.4": {
+  "arquivo": "cap05_grupos.py",
+  "hash": "7ab93d0b74a7",
+  "resultado": {
+   "dags": {
+    "cap05_grupos": {
+     "tarefas": [
+      "extrair.eventos",
+      "extrair.produtos",
+      "validar.limite",
+      "validar.nao_vazio"
+     ],
+     "arestas": [
+      [
+       "extrair.eventos",
+       "validar.limite"
+      ],
+      [
+       "extrair.eventos",
+       "validar.nao_vazio"
+      ],
+      [
+       "extrair.produtos",
+       "validar.limite"
+      ],
+      [
+       "extrair.produtos",
+       "validar.nao_vazio"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "extrair.eventos": "success",
+      "extrair.produtos": "success",
+      "validar.limite": "success",
+      "validar.nao_vazio": "success"
+     }
+    }
+   }
+  }
+ },
+ "5.5": {
+  "arquivo": "cap05_categorias.py",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap05/vendas_categoria.csv\").read().splitlines()",
+  "hash": "62003ca7f974",
+  "resultado": {
+   "dags": {
+    "cap05_categorias": {
+     "tarefas": [
+      "categorias",
+      "consolidar",
+      "vendas_da_categoria"
+     ],
+     "arestas": [
+      [
+       "categorias",
+       "vendas_da_categoria"
+      ],
+      [
+       "vendas_da_categoria",
+       "consolidar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "categorias": "success",
+      "consolidar": "success",
+      "vendas_da_categoria": "success x5"
+     }
+    }
+   },
+   "checagem": [
+    "categoria,total",
+    "hortifruti,90.30",
+    "laticinios,10.40",
+    "limpeza,2.90",
+    "mercearia,238.30",
+    "padaria,0.00"
+   ]
+  }
+ },
+ "6.1": {
+  "arquivo": "cap06_assets.py",
+  "dag": "cap06_produtor",
+  "checagem": "import json\nresultado = len(json.load(open(\"/opt/airflow/dados/cap06/compras.json\")))",
+  "hash": "66d1c41fac1d",
+  "resultado": {
+   "dags": {
+    "cap06_consumidor": {
+     "tarefas": [
+      "ler"
+     ],
+     "arestas": [],
+     "agenda": "AssetTriggeredTimetable: (aurora_compras)"
+    },
+    "cap06_produtor": {
+     "tarefas": [
+      "gerar_compras"
+     ],
+     "arestas": [],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "gerar_compras": "success"
+     }
+    }
+   },
+   "checagem": 9
+  }
+ },
+ "6.3": {
+  "arquivo": "cap06_condicoes.py",
+  "rodar": false,
+  "hash": "ee33ac5d89c3",
+  "resultado": {
+   "dags": {
+    "cap06_estoque_e_precos": {
+     "tarefas": [
+      "inicio"
+     ],
+     "arestas": [],
+     "agenda": "AssetTriggeredTimetable: (aurora_estoque & aurora_precos)"
+    },
+    "cap06_hibrido": {
+     "tarefas": [
+      "inicio"
+     ],
+     "arestas": [],
+     "agenda": "AssetOrTimeSchedule: CronTriggerTimetable: 0 7 * * * + (aurora_compras)"
+    }
+   }
+  }
+ },
+ "6.4": {
+  "arquivo": "cap06_sensores.py",
+  "data": "2026-01-05",
+  "hash": "b8a82dd4d768",
+  "resultado": {
+   "dags": {
+    "cap06_sensores": {
+     "tarefas": [
+      "esperar_pedido",
+      "esperar_planilha",
+      "importar_planilha"
+     ],
+     "arestas": [
+      [
+       "esperar_pedido",
+       "esperar_planilha"
+      ],
+      [
+       "esperar_planilha",
+       "importar_planilha"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "esperar_pedido": "success",
+      "esperar_planilha": "skipped",
+      "importar_planilha": "skipped"
+     }
+    }
+   }
+  }
+ },
+ "6.5": {
+  "arquivo": "cap06_disparo.py",
+  "conf": {
+   "cliente": "u07"
+  },
+  "dag": "cap06_pontuar",
+  "checagem": "import json\nresultado = json.load(open(\"/opt/airflow/dados/cap06/risco_u07.json\"))",
+  "hash": "44f91a077419",
+  "resultado": {
+   "dags": {
+    "cap06_orquestrador": {
+     "tarefas": [
+      "pedir"
+     ],
+     "arestas": [],
+     "agenda": "NullTimetable"
+    },
+    "cap06_pontuar": {
+     "tarefas": [
+      "pontuar"
+     ],
+     "arestas": [],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "pontuar": "success"
+     }
+    }
+   },
+   "checagem": {
+    "cliente": "u07",
+    "risco": 0.28
+   }
+  }
+ },
+ "7.2": {
+  "arquivo": "cap07_tabelas.py",
+  "checagem": "from airflow.providers.postgres.hooks.postgres import PostgresHook\nresultado = [r[0] for r in PostgresHook(postgres_conn_id=\"dw\").get_records(\"SELECT table_name FROM information_schema.tables WHERE table_schema = 'aurora' AND table_name IN ('eventos', 'resumo_diario') ORDER BY 1\")]",
+  "hash": "e81261b76a2a",
+  "resultado": {
+   "dags": {
+    "cap07_tabelas": {
+     "tarefas": [
+      "criar"
+     ],
+     "arestas": [],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "criar": "success"
+     }
+    }
+   },
+   "checagem": [
+    "eventos",
+    "resumo_diario"
+   ]
+  }
+ },
+ "7.3": {
+  "arquivo": "cap07_carga.py",
+  "data": "2026-01-05",
+  "checagem": "from airflow.providers.postgres.hooks.postgres import PostgresHook\nh = PostgresHook(postgres_conn_id=\"dw\")\nresultado = [h.get_first(\"SELECT count(*) FROM aurora.eventos WHERE dia = '2026-01-04'\")[0],\n             [list(r) for r in h.get_records(\"SELECT tipo, eventos FROM aurora.resumo_diario WHERE dia = '2026-01-04' ORDER BY tipo\")]]",
+  "hash": "51551c88defe",
+  "resultado": {
+   "dags": {
+    "cap07_carga": {
+     "tarefas": [
+      "carregar",
+      "extrair",
+      "resumir"
+     ],
+     "arestas": [
+      [
+       "carregar",
+       "resumir"
+      ],
+      [
+       "extrair",
+       "carregar"
+      ]
+     ],
+     "agenda": "CronDataIntervalTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "carregar": "success",
+      "extrair": "success",
+      "resumir": "success"
+     }
+    }
+   },
+   "checagem": [
+    44,
+    [
+     [
+      "carrinho",
+      15
+     ],
+     [
+      "compra",
+      9
+     ],
+     [
+      "visualizacao",
+      20
+     ]
+    ]
+   ]
+  }
+ },
+ "7.5": {
+  "arquivo": "cap07_variaveis.py",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap07/resumo_2026-01-04.csv\").read().splitlines()",
+  "hash": "a0001df51ab2",
+  "resultado": {
+   "dags": {
+    "cap07_variaveis": {
+     "tarefas": [
+      "conferir_arquivo",
+      "exportar"
+     ],
+     "arestas": [
+      [
+       "exportar",
+       "conferir_arquivo"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "conferir_arquivo": "success",
+      "exportar": "success"
+     }
+    }
+   },
+   "checagem": [
+    "tipo,eventos",
+    "carrinho,15",
+    "compra,9",
+    "visualizacao,20"
+   ]
+  }
+ },
+ "8.3": {
+  "arquivo": "cap08_hook.py",
+  "checagem": "import json\nresultado = json.load(open(\"/opt/airflow/dados/cap08/media.json\"))",
+  "hash": "f98c770b3cfb",
+  "resultado": {
+   "dags": {
+    "cap08_hook": {
+     "tarefas": [
+      "media_das_notas"
+     ],
+     "arestas": [],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "media_das_notas": "success"
+     }
+    }
+   },
+   "checagem": {
+    "avaliacoes": 79,
+    "media": 2.84
+   }
+  }
+ },
+ "8.5": {
+  "arquivo": "cap08_operador.py",
+  "data": "2026-01-05",
+  "checagem": "linhas = open(\"/opt/airflow/dados/cap08/avaliacoes_2026-01-04.csv\").read().splitlines()\nresultado = [len(linhas), linhas[:3]]",
+  "hash": "34ab24f7f1df",
+  "resultado": {
+   "dags": {
+    "cap08_operador": {
+     "tarefas": [
+      "exportar"
+     ],
+     "arestas": [],
+     "agenda": "CronDataIntervalTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "exportar": "success"
+     }
+    }
+   },
+   "checagem": [
+    38,
+    [
+     "dia,usuario,produto_id,nota",
+     "2026-01-04,u09,3,2",
+     "2026-01-04,u03,2,5"
+    ]
+   ]
+  }
+ },
+ "8.7": {
+  "arquivo": "cap08_sensor.py",
+  "data": "2026-01-05",
+  "hash": "7ac2cccf92ff",
+  "resultado": {
+   "dags": {
+    "cap08_sensor": {
+     "tarefas": [
+      "esperar",
+      "receber"
+     ],
+     "arestas": [
+      [
+       "esperar",
+       "receber"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "esperar": "success",
+      "receber": "success"
+     }
+    }
+   }
+  }
+ },
+ "9.1": {
+  "arquivo": "test_integridade.py",
+  "hash": "54e6f5a283bb",
+  "resultado": {
+   "passed": 3,
+   "failed": 0
+  }
+ },
+ "9.2": {
+  "arquivo": "test_hook.py",
+  "hash": "b5ffe516d71f",
+  "resultado": {
+   "passed": 2,
+   "failed": 0
+  }
+ },
+ "9.3": {
+  "arquivo": "test_operador.py",
+  "hash": "b46b77415ea6",
+  "resultado": {
+   "passed": 2,
+   "failed": 0
+  }
+ },
+ "9.4": {
+  "arquivo": "test_dags.py",
+  "hash": "2014c9273d94",
+  "resultado": {
+   "passed": 2,
+   "failed": 0
+  }
+ },
+ "10.1": {
+  "arquivo": "cap10_fabrica.py",
+  "data": "2026-01-05",
+  "dag": "cap10_relatorio_hortifruti",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap10/hortifruti_2026-01-05.txt\").read()",
+  "hash": "26b124e0e790",
+  "resultado": {
+   "dags": {
+    "cap10_relatorio_hortifruti": {
+     "tarefas": [
+      "vendas"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "vendas": "success"
+     }
+    },
+    "cap10_relatorio_laticinios": {
+     "tarefas": [
+      "vendas"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 0 * * *"
+    },
+    "cap10_relatorio_mercearia": {
+     "tarefas": [
+      "vendas"
+     ],
+     "arestas": [],
+     "agenda": "CronTriggerTimetable: 0 0 * * *"
+    }
+   },
+   "checagem": "27.60"
+  }
+ },
+ "10.2": {
+  "arquivo": "cap10_confiavel.py",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap10/alerta.txt\").read()",
+  "hash": "e2d8e0d86c8b",
+  "resultado": {
+   "dags": {
+    "cap10_confiavel": {
+     "tarefas": [
+      "buscar",
+      "limpar",
+      "publicar",
+      "validar"
+     ],
+     "arestas": [
+      [
+       "buscar",
+       "validar"
+      ],
+      [
+       "publicar",
+       "limpar"
+      ],
+      [
+       "validar",
+       "publicar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "buscar": "success",
+      "limpar": "success",
+      "publicar": "upstream_failed",
+      "validar": "failed"
+     }
+    }
+   },
+   "checagem": "cap10_confiavel.validar falhou"
+  }
+ },
+ "10.3": {
+  "arquivo": "cap10_concorrencia.py",
+  "hash": "c3a31123f9e5",
+  "resultado": {
+   "dags": {
+    "cap10_concorrencia": {
+     "tarefas": [
+      "resumo",
+      "status_pedido"
+     ],
+     "arestas": [
+      [
+       "status_pedido",
+       "resumo"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "resumo": "success",
+      "status_pedido": "success x6"
+     }
+    }
+   }
+  }
+ },
+ "11.3": {
+  "arquivo": "cap11_migrado.py",
+  "data": "2026-01-05",
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap11/resumo.txt\").read()",
+  "hash": "c8b8c36fa2a1",
+  "resultado": {
+   "dags": {
+    "cap11_migrado": {
+     "tarefas": [
+      "inicio",
+      "resumo"
+     ],
+     "arestas": [
+      [
+       "inicio",
+       "resumo"
+      ]
+     ],
+     "agenda": "CronTriggerTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "inicio": "success",
+      "resumo": "success"
+     }
+    }
+   },
+   "checagem": "2026-01-05"
+  }
+ },
+ "12.1": {
+  "arquivo": "cap12_ingestao.py",
+  "data": "2026-01-05",
+  "checagem": "from airflow.providers.postgres.hooks.postgres import PostgresHook\nr = PostgresHook(postgres_conn_id=\"dw\").get_first(\"SELECT count(*), sum(valor)::text FROM aurora.fatos_compras WHERE dia = '2026-01-04'\")\nresultado = list(r)",
+  "hash": "87642e45229f",
+  "resultado": {
+   "dags": {
+    "cap12_ingestao": {
+     "tarefas": [
+      "carregar",
+      "checar",
+      "criar_tabelas",
+      "extrair",
+      "sem_compras"
+     ],
+     "arestas": [
+      [
+       "checar",
+       "carregar"
+      ],
+      [
+       "checar",
+       "sem_compras"
+      ],
+      [
+       "criar_tabelas",
+       "extrair"
+      ],
+      [
+       "extrair",
+       "carregar"
+      ],
+      [
+       "extrair",
+       "checar"
+      ]
+     ],
+     "agenda": "CronDataIntervalTimetable: 0 0 * * *",
+     "estado_run": "success",
+     "estados": {
+      "carregar": "success",
+      "checar": "success",
+      "criar_tabelas": "success",
+      "extrair": "success",
+      "sem_compras": "skipped"
+     }
+    }
+   },
+   "checagem": [
+    9,
+    "341.90"
+   ]
+  }
+ },
+ "12.2": {
+  "arquivo": "cap12_metricas.py",
+  "data": "2026-01-05",
+  "conf": {
+   "dia": "2026-01-04"
+  },
+  "checagem": "resultado = open(\"/opt/airflow/dados/cap12/relatorio_2026-01-04.md\", encoding=\"utf-8\").read().splitlines()",
+  "hash": "c7e562c2b4a5",
+  "resultado": {
+   "dags": {
+    "cap12_metricas": {
+     "tarefas": [
+      "categorias",
+      "descobrir_dia",
+      "metricas_categoria",
+      "relatorio"
+     ],
+     "arestas": [
+      [
+       "categorias",
+       "metricas_categoria"
+      ],
+      [
+       "descobrir_dia",
+       "categorias"
+      ],
+      [
+       "descobrir_dia",
+       "metricas_categoria"
+      ],
+      [
+       "descobrir_dia",
+       "relatorio"
+      ],
+      [
+       "metricas_categoria",
+       "relatorio"
+      ]
+     ],
+     "agenda": "AssetTriggeredTimetable: (aurora_fatos_compras)",
+     "estado_run": "success",
+     "estados": {
+      "categorias": "success",
+      "descobrir_dia": "success",
+      "metricas_categoria": "success x4",
+      "relatorio": "success"
+     }
+    }
+   },
+   "checagem": [
+    "# Vendas de 2026-01-04",
+    "",
+    "| categoria | pedidos | itens | faturamento |",
+    "|---|---|---|---|",
+    "| mercearia | 3 | 9 | 238.30 |",
+    "| hortifruti | 4 | 15 | 90.30 |",
+    "| laticinios | 1 | 2 | 10.40 |",
+    "| limpeza | 1 | 1 | 2.90 |"
+   ]
+  }
+ },
+ "12.3": {
+  "arquivo": "cap12_risco.py",
+  "conf": {
+   "clientes": [
+    "u03",
+    "u07",
+    "u11",
+    "u19"
+   ]
+  },
+  "checagem": "from airflow.providers.postgres.hooks.postgres import PostgresHook\nresultado = [[c, str(r), f] for c, r, f in PostgresHook(postgres_conn_id=\"dw\").get_records(\"SELECT cliente, risco, faixa FROM aurora.risco_clientes WHERE cliente IN ('u03', 'u07', 'u11', 'u19') ORDER BY cliente\")]",
+  "hash": "f4ba8630b006",
+  "resultado": {
+   "dags": {
+    "cap12_risco": {
+     "tarefas": [
+      "clientes",
+      "pontuar",
+      "salvar"
+     ],
+     "arestas": [
+      [
+       "clientes",
+       "pontuar"
+      ],
+      [
+       "pontuar",
+       "salvar"
+      ]
+     ],
+     "agenda": "NullTimetable",
+     "estado_run": "success",
+     "estados": {
+      "clientes": "success",
+      "pontuar": "success x4",
+      "salvar": "success"
+     }
+    }
+   },
+   "checagem": [
+    [
+     "u03",
+     "0.00",
+     "baixo"
+    ],
+    [
+     "u07",
+     "0.28",
+     "baixo"
+    ],
+    [
+     "u11",
+     "0.96",
+     "alto"
+    ],
+    [
+     "u19",
+     "0.25",
+     "baixo"
+    ]
+   ]
+  }
+ },
+ "12.5": {
+  "arquivo": "test_projeto.py",
+  "hash": "6df322b3d253",
+  "resultado": {
+   "passed": 5,
+   "failed": 0
+  }
+ }
+}

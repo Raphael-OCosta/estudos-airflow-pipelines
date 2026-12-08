@@ -1,0 +1,8 @@
+pip
+ipykernel
+nbclient
+nbformat
+pandas
+matplotlib
+requests
+psycopg2-binary
